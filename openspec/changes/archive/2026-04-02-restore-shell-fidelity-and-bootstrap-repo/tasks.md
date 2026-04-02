@@ -10,5 +10,5 @@
 
 ## 3. Repository Bootstrap
 
-- [ ] 3.1 Initialize git with `main` as the default branch.
-- [ ] 3.2 Create the GitHub repository and push the initial branch.
+- [x] 3.1 Initialize git with `main` as the default branch.
+- [x] 3.2 Create the GitHub repository and push the initial branch.
