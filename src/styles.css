@@ -1,0 +1,528 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap");
+
+:root {
+  color-scheme: dark;
+  --bg: #071321;
+  --bg-deep: #03111d;
+  --panel: rgba(8, 24, 38, 0.78);
+  --panel-strong: rgba(6, 19, 31, 0.94);
+  --border: rgba(164, 207, 237, 0.16);
+  --text: #f4f8fb;
+  --muted: rgba(228, 237, 244, 0.76);
+  --accent: #79c7ff;
+  --accent-strong: #e8ad5d;
+  --success: #8cf0cd;
+  --shadow: 0 28px 60px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(circle at 18% 22%, rgba(121, 199, 255, 0.26), transparent 28%),
+    radial-gradient(circle at 82% 12%, rgba(232, 173, 93, 0.18), transparent 26%),
+    linear-gradient(160deg, var(--bg-deep) 4%, var(--bg) 44%, #0e2236 100%);
+  color: var(--text);
+  font-family: "IBM Plex Sans", "Avenir Next", sans-serif;
+}
+
+a {
+  color: var(--text);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+.shell {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  padding: 32px;
+}
+
+.shell__backdrop {
+  position: absolute;
+  inset: auto;
+  border-radius: 999px;
+  filter: blur(90px);
+  opacity: 0.66;
+  pointer-events: none;
+}
+
+.shell__backdrop--left {
+  top: 8%;
+  left: -8%;
+  width: 420px;
+  height: 420px;
+  background: rgba(66, 156, 214, 0.3);
+}
+
+.shell__backdrop--right {
+  right: -6%;
+  bottom: 4%;
+  width: 360px;
+  height: 360px;
+  background: rgba(245, 186, 98, 0.18);
+}
+
+.hero,
+.demo-rack,
+.workspace {
+  position: relative;
+  z-index: 1;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.8fr);
+  gap: 20px;
+  align-items: end;
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--accent);
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.hero h1,
+.viewport-card h2,
+.panel h3 {
+  margin: 0;
+  font-family: "Space Grotesk", "Avenir Next Condensed", sans-serif;
+  letter-spacing: -0.04em;
+}
+
+.hero h1 {
+  max-width: 15ch;
+  font-size: clamp(2.7rem, 5vw, 5rem);
+  line-height: 0.94;
+}
+
+.hero__lede {
+  max-width: 58ch;
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 1.02rem;
+  line-height: 1.65;
+}
+
+.hero__meta {
+  display: grid;
+  gap: 12px;
+}
+
+.metric-card,
+.panel,
+.viewport-card {
+  background: linear-gradient(180deg, rgba(11, 28, 45, 0.82), rgba(7, 20, 33, 0.94));
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(20px);
+}
+
+.metric-card {
+  padding: 18px 20px;
+}
+
+.metric-card span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.84rem;
+  margin-bottom: 8px;
+}
+
+.metric-card strong {
+  display: block;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(320px, 0.72fr);
+  gap: 20px;
+}
+
+.demo-rack {
+  margin-bottom: 20px;
+  animation: rise 620ms ease-out both;
+}
+
+.panel__note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.preset-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.preset-card {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  text-align: left;
+  border-radius: 18px;
+  border: 1px solid rgba(121, 199, 255, 0.14);
+  background:
+    linear-gradient(180deg, rgba(121, 199, 255, 0.08), rgba(255, 255, 255, 0.03)),
+    rgba(5, 17, 28, 0.56);
+  color: var(--text);
+  cursor: pointer;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.preset-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(232, 173, 93, 0.34);
+  box-shadow: 0 14px 24px rgba(0, 0, 0, 0.22);
+}
+
+.preset-card.is-active {
+  border-color: rgba(121, 199, 255, 0.38);
+  background:
+    linear-gradient(180deg, rgba(121, 199, 255, 0.16), rgba(232, 173, 93, 0.06)),
+    rgba(8, 25, 39, 0.82);
+}
+
+.preset-card strong {
+  font-family: "Space Grotesk", "Avenir Next Condensed", sans-serif;
+  font-size: 1.08rem;
+  letter-spacing: -0.03em;
+}
+
+.preset-card span:last-child {
+  color: var(--muted);
+  line-height: 1.5;
+  font-size: 0.92rem;
+}
+
+.preset-card__badge {
+  display: inline-flex;
+  width: fit-content;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(121, 199, 255, 0.14);
+  color: var(--accent);
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.viewport-card {
+  padding: 20px;
+  animation: rise 560ms ease-out both;
+}
+
+.viewport-stack {
+  position: relative;
+}
+
+.viewport-card__header,
+.panel__header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.viewport-card__header {
+  margin-bottom: 16px;
+}
+
+.viewport-card__footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.viewport-card__footer p {
+  margin: 0;
+}
+
+.status-pill {
+  align-self: center;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: rgba(121, 199, 255, 0.14);
+  border: 1px solid rgba(121, 199, 255, 0.26);
+  color: var(--success);
+  font-size: 0.84rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+#simulation-canvas {
+  display: block;
+  width: 100%;
+  min-height: 580px;
+  height: min(68vh, 720px);
+  border-radius: 20px;
+  border: 1px solid rgba(126, 181, 224, 0.18);
+  background:
+    radial-gradient(circle at 28% 20%, rgba(121, 199, 255, 0.1), transparent 32%),
+    linear-gradient(180deg, rgba(5, 19, 31, 0.72), rgba(4, 12, 22, 0.95));
+}
+
+.availability-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 20% 18%, rgba(121, 199, 255, 0.14), transparent 26%),
+    linear-gradient(180deg, rgba(4, 13, 21, 0.42), rgba(4, 12, 22, 0.84));
+  backdrop-filter: blur(10px);
+}
+
+.availability-overlay.is-hidden {
+  display: none;
+}
+
+.availability-overlay__card {
+  max-width: 520px;
+  padding: 22px 24px;
+  border-radius: 22px;
+  border: 1px solid rgba(121, 199, 255, 0.18);
+  background: rgba(8, 22, 35, 0.88);
+  box-shadow: 0 24px 44px rgba(0, 0, 0, 0.34);
+}
+
+.availability-overlay__card h3 {
+  margin: 0 0 12px;
+  font-family: "Space Grotesk", "Avenir Next Condensed", sans-serif;
+  font-size: clamp(1.6rem, 2vw, 2rem);
+  letter-spacing: -0.04em;
+}
+
+.availability-overlay__card p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.availability-overlay__hint {
+  margin-top: 14px !important;
+}
+
+.control-panel {
+  display: grid;
+  gap: 16px;
+}
+
+.panel {
+  padding: 18px;
+  animation: rise 680ms ease-out both;
+}
+
+.panel--dense {
+  padding-bottom: 14px;
+}
+
+.telemetry-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 18px 0 0;
+}
+
+.telemetry-grid div {
+  padding: 14px;
+  border-radius: 16px;
+  background: rgba(121, 199, 255, 0.06);
+  border: 1px solid rgba(121, 199, 255, 0.12);
+}
+
+.telemetry-grid__full {
+  grid-column: 1 / -1;
+}
+
+.telemetry-grid dt {
+  color: var(--muted);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.telemetry-grid dd {
+  margin: 8px 0 0;
+  font-size: 1.08rem;
+  font-weight: 600;
+}
+
+.field {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.field__topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+input[type="range"] {
+  width: 100%;
+  appearance: none;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(121, 199, 255, 0.54), rgba(232, 173, 93, 0.64));
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid rgba(6, 19, 31, 0.9);
+  background: #f4f8fb;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.32);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(6, 19, 31, 0.9);
+  border-radius: 50%;
+  background: #f4f8fb;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.32);
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.button {
+  border: 1px solid rgba(245, 248, 251, 0.12);
+  border-radius: 14px;
+  background: rgba(244, 248, 251, 0.06);
+  color: var(--text);
+  padding: 12px 14px;
+  cursor: pointer;
+  transition:
+    transform 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+.button:hover {
+  transform: translateY(-1px);
+  background: rgba(244, 248, 251, 0.12);
+  border-color: rgba(244, 248, 251, 0.18);
+}
+
+.button--primary {
+  background: linear-gradient(135deg, rgba(121, 199, 255, 0.22), rgba(232, 173, 93, 0.22));
+  border-color: rgba(121, 199, 255, 0.3);
+}
+
+.doc-list {
+  list-style: none;
+  padding: 0;
+  margin: 18px 0 0;
+  display: grid;
+  gap: 10px;
+}
+
+.doc-list a {
+  display: block;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(121, 199, 255, 0.06);
+  border: 1px solid rgba(121, 199, 255, 0.1);
+  text-decoration: none;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.doc-list a:hover {
+  transform: translateX(2px);
+  border-color: rgba(232, 173, 93, 0.22);
+  background: rgba(232, 173, 93, 0.08);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 1120px) {
+  .hero,
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .preset-list {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    max-width: 12ch;
+  }
+}
+
+@media (max-width: 720px) {
+  .shell {
+    padding: 18px;
+  }
+
+  #simulation-canvas {
+    min-height: 420px;
+    height: 52vh;
+  }
+
+  .viewport-card__footer,
+  .actions {
+    grid-template-columns: 1fr;
+  }
+}
